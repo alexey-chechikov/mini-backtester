@@ -31,18 +31,35 @@ python -m mini_backtester.data --symbol BTCUSDT --interval 1h --days 365
 python -m mini_backtester.run --symbol BTCUSDT --interval 1h --fast 20 --slow 50
 ```
 
-Example output:
+Example output (real run, BTCUSDT 1h, May 2025 -> May 2026):
 
 ```
 === Backtest report: BTCUSDT 1h ===
-Period:        2024-05-01 -> 2025-05-01  (8760 bars)
+Period:        2025-05-22 -> 2026-05-22 (8760 bars)
 Strategy:      SMA crossover (fast=20, slow=50)
-Trades:        48
-Win rate:      41.7%
-Total return:  +12.3%
-Max drawdown:  -8.6%
-Sharpe (ann.): 1.04
+Trades:        94
+Win rate:      33.0%
+Total return:  -16.8%
+Max drawdown:  -30.1%
+Sharpe (ann.): -0.55
 ```
+
+## On the result
+
+The SMA crossover loses money here — and that is the expected outcome, not a bug.
+A simple moving-average crossover gets repeatedly chopped up in ranging markets;
+the same run across symbols and timeframes shows the pattern clearly:
+
+| Market      | Trades | Win rate | Return  | Max DD  | Sharpe |
+|-------------|--------|----------|---------|---------|--------|
+| BTCUSDT 1h  | 94     | 33.0%    | -16.8%  | -30.1%  | -0.55  |
+| ETHUSDT 1h  | 95     | 34.7%    | -13.2%  | -46.4%  | -0.15  |
+| BTCUSDT 4h  | 25     | 44.0%    | -6.0%   | -34.1%  | -0.13  |
+
+The point of this project is the **engine**, not this particular strategy: an honest,
+look-ahead-free backtest will tell you when an idea does not work — which is exactly
+what it is doing here. Lower-frequency timeframes get chopped less, but a naive
+crossover is not an edge on its own.
 
 ## Project layout
 
